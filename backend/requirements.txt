@@ -1,0 +1,20 @@
+Django==5.2.20
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+pymongo==4.20.2
+Pillow==13.0.0
+pillow-heif==1.9.0
+google-auth==2.63.2
+requests==2.34.2
+cryptography==51.0.0
+reportlab==4.5.1
+openpyxl==3.1.5
+pypdf==6.21.4
+
+# RNF-03: Django Argon2 para hashing de contraseñas nuevas.
+argon2-cffi==25.1.0
+
+# Compresión local de MP4/WebM con PyAV (H.264).
+av==16.1.0

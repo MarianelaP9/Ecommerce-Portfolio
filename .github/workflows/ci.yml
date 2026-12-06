@@ -1,0 +1,76 @@
+name: Full stack checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - name: Secret scan of distribution files
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 dir /repo --redact --no-banner
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: TypeScript and frontend build
+        working-directory: frontend
+        run: npm run build
+      - name: Frontend unit and component suites
+        working-directory: frontend
+        run: npm run test:unit
+      - name: HTTP response regression with local Postman simulation
+        run: |
+          npm install -g postman-cli@1.75.0
+          postman simulation run frontend/tests/feedback.sim.yaml --port 4915 --no-history --output ndjson > /tmp/feedback-simulation.ndjson 2>&1 &
+          simulator=$!
+          trap 'kill "$simulator" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -s -o /dev/null http://127.0.0.1:4915; then break; fi
+            sleep 1
+          done
+          node frontend/tests/feedback-http.cjs
+      - name: Disposable local configuration
+        run: python scripts/init_env.py --name ci_ecommerce
+      - name: Build and start isolated services
+        run: |
+          docker compose build backend frontend
+          docker compose up -d --wait --wait-timeout 240
+          docker compose -f docker-compose.yml -f compose.qa.yml up -d webpay_qa
+      - name: Django, migrations and MongoDB indexes
+        run: |
+          docker compose exec -T backend python manage.py check
+          docker compose exec -T backend python manage.py makemigrations --check --dry-run
+          docker compose exec -T backend python manage.py sync_mongo_indexes
+      - name: Complete backend suite with synthetic Webpay and Mailpit
+        run: >-
+          docker compose exec -T
+          -e OPENMIND_WEBPAY_SIMULATION=1
+          -e OPENMIND_WEBPAY_SIMULATION_URL=http://127.0.0.1:55442/transbank
+          -e RUN_MAILPIT_INTEGRATION=1
+          -e MAILPIT_TEST_SMTP_HOST=mailpit
+          -e MAILPIT_TEST_API_URL=http://mailpit:8025
+          backend python manage.py test apps --settings=config.test_all --noinput
+      - name: Seed synthetic demonstration data
+        run: docker compose exec -T backend python manage.py seed_demo
+      - name: Install browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Browser verification of four templates
+        working-directory: frontend
+        run: npm run test:distribution
+      - name: Stop this ephemeral installation
+        if: always()
+        run: docker compose -f docker-compose.yml -f compose.qa.yml down --volumes --remove-orphans

@@ -1,0 +1,23 @@
+{
+  "task": "Medir tiempo de carga inicial del catálogo",
+  "targetThresholdMs": 2000,
+  "productSampleSize": 12,
+  "maxConcurrentVariantRequests": 4,
+  "summaryLoadMetrics": {
+    "runs": 5,
+    "minMs": 9.88,
+    "avgMs": 13.15,
+    "p95Ms": 15.67,
+    "maxMs": 15.67
+  },
+  "fullCatalogWithVariantsMetrics": {
+    "runs": 5,
+    "minMs": 107.25,
+    "avgMs": 109.44,
+    "p95Ms": 115.02,
+    "maxMs": 115.02
+  },
+  "liveBackendMeasurement": null,
+  "status": "APROBADO",
+  "generatedAt": "2026-12-06T00:37:13.535Z"
+}

@@ -1,0 +1,11 @@
+services:
+  webpay_qa:
+    image: node:22-slim
+    network_mode: service:backend
+    working_dir: /qa
+    command: [node, standalone.cjs]
+    environment:
+      PORT: "55442"
+    volumes:
+      - ./postman/mocks/webpay-reconciliation:/qa:ro
+    restart: "no"

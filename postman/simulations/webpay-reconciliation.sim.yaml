@@ -1,0 +1,6 @@
+simulation: webpay-reconciliation
+routing: path
+mocks:
+  - name: webpay-reconciliation
+    routeKey: transbank
+    path: postman/mocks/webpay-reconciliation/config.yaml

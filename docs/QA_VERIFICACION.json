@@ -1,0 +1,365 @@
+{
+  "edition": "Portfolio",
+  "date": "2026-12-06",
+  "backend": {
+    "run": 1640,
+    "passed": 1636,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "seconds": 627.397
+  },
+  "frontend": {
+    "unit_programs": 105,
+    "failed": 0,
+    "typescript": true,
+    "vite_build": true,
+    "visual_fixture_programs": 11,
+    "recorded_workshop_browser_groups_omitted": 8,
+    "public_browser_views": [
+      {
+        "template": 1,
+        "active": "template-editorial min-h-screen bg-[#fafaf8] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 18,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 2,
+        "active": "template-minimal min-h-screen bg-[#f5f5f3]",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 11,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 3,
+        "active": "template-visual min-h-screen bg-white text-[#111111] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 18,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 4,
+        "active": "template-catalog min-h-screen bg-[var(--visual-background)] text-[var(--visual-text)] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 12,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 1,
+        "active": "template-editorial min-h-screen bg-[#fafaf8] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 18,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 2,
+        "active": "template-minimal min-h-screen bg-[#f5f5f3]",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 11,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 3,
+        "active": "template-visual min-h-screen bg-white text-[#111111] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 18,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 4,
+        "active": "template-catalog min-h-screen bg-[var(--visual-background)] text-[var(--visual-text)] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 12,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      }
+    ],
+    "admin_browser_views": [
+      {
+        "admin": "dashboard",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      },
+      {
+        "admin": "productos",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      },
+      {
+        "admin": "pedidos",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      }
+    ]
+  },
+  "storage": {
+    "installation": "ecommerce-portfolio",
+    "persistence_restart": true,
+    "restore_after_mutation": true,
+    "sql_tables_verified": 52,
+    "mongo_collections_verified": 2,
+    "media_files_verified": 6,
+    "backup_checksums_verified": true
+  },
+  "other_diagnostic_programs_not_executed": [
+    {
+      "file": "frontend/tests/business-time-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: BUSINESS_EVIDENCE_DIR, BUSINESS_TEST_URL, DASHBOARD_PLAYWRIGHT_MODULE. Referencias de QA: http://127.0.0.1:5173."
+    },
+    {
+      "file": "frontend/tests/commercial-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: NODE_ENV, QA_NODE_MODULES. Referencias de QA: http://127.0.0.1:8005."
+    },
+    {
+      "file": "frontend/tests/commercial-regression-run.cjs",
+      "reason": "Orquestador complementario: requiere aprovisionar su entorno de QA; no cuenta como suite aprobada."
+    },
+    {
+      "file": "frontend/tests/editor-redesign-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, EDITOR_EVIDENCE_DIR, EDITOR_TEST_API, EDITOR_TEST_URL. Referencias de QA: http://127.0.0.1:4918, http://127.0.0.1:5188."
+    },
+    {
+      "file": "frontend/tests/feedback-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, FEEDBACK_API, FEEDBACK_OUT, FEEDBACK_URL. Referencias de QA: http://127.0.0.1:4915, http://127.0.0.1:5195."
+    },
+    {
+      "file": "frontend/tests/feedback-regression.cjs",
+      "reason": "Orquestador complementario: requiere aprovisionar su entorno de QA; no cuenta como suite aprobada."
+    },
+    {
+      "file": "frontend/tests/instagram-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, INSTAGRAM_QA_OUTPUT. Referencias de QA: http://127.0.0.1:5199, https://localhost:8444."
+    },
+    {
+      "file": "frontend/tests/integration-blockers-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: BLOCKERS_TEST_API, BLOCKERS_TEST_URL, DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE. Referencias de QA: http://127.0.0.1:4914, http://127.0.0.1:5198."
+    },
+    {
+      "file": "frontend/tests/landing-blocks-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, EDITOR_EVIDENCE_DIR, EDITOR_TEST_API, EDITOR_TEST_URL. Referencias de QA: http://127.0.0.1:4918, http://127.0.0.1:5188."
+    },
+    {
+      "file": "frontend/tests/landing-page-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, LANDING_EVIDENCE_DIR, LANDING_TEST_URL. Referencias de QA: http://127.0.0.1:5180, http://127.0.0.1:8000, http://localhost:8000."
+    },
+    {
+      "file": "frontend/tests/landing-workspace-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, EDITOR_EVIDENCE_DIR, EDITOR_TEST_API, EDITOR_TEST_URL. Referencias de QA: http://127.0.0.1:4918, http://127.0.0.1:5188."
+    },
+    {
+      "file": "frontend/tests/legal-live-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, LEGAL_LIVE_API, LEGAL_LIVE_OUT, LEGAL_LIVE_URL. Referencias de QA: http://127.0.0.1:5173, http://127.0.0.1:8000."
+    },
+    {
+      "file": "frontend/tests/marketing-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, MARKETING_CUSTOMIZATION_TESTS, MARKETING_EDITOR_TESTS, MARKETING_EVIDENCE_DIR, MARKETING_TEST_URL, REPORTS_FIXTURE_DIR. Referencias de QA: http://127.0.0.1:5173, http://127.0.0.1:8000, http://localhost:8000."
+    },
+    {
+      "file": "frontend/tests/marketing-centralizado-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, MARKETING_QA_OUTPUT. Referencias de QA: http://127.0.0.1:5211, http://127.0.0.1:8002, http://127.0.0.1:8026."
+    },
+    {
+      "file": "frontend/tests/marketing-delivery-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, MARKETING_EVIDENCE_DIR, MARKETING_TEST_URL. Referencias de QA: http://127.0.0.1:4912, http://127.0.0.1:5197."
+    },
+    {
+      "file": "frontend/tests/marketing-export-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, MARKETING_EVIDENCE_DIR, MARKETING_TEST_FONT, MARKETING_TEST_URL. Referencias de QA: http://127.0.0.1:4912, http://127.0.0.1:5197."
+    },
+    {
+      "file": "frontend/tests/marketing-functional-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, MARKETING_FUNCTIONAL_OUTPUT, MARKETING_GROUPS, MARKETING_RUN_ID. Referencias de QA: http://127.0.0.1:5211, http://127.0.0.1:8002, http://127.0.0.1:8026."
+    },
+    {
+      "file": "frontend/tests/payment-configuration-ui.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: PAYMENTS_API_URL, PAYMENTS_UI_URL, PLAYWRIGHT_CHANNEL. Referencias de QA: http://127.0.0.1:5176, http://127.0.0.1:8006."
+    },
+    {
+      "file": "frontend/tests/qa-final-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, FEEDBACK_API, FEEDBACK_OUT, FEEDBACK_URL. Referencias de QA: http://127.0.0.1:4916, http://127.0.0.1:5196."
+    },
+    {
+      "file": "frontend/tests/qa-final-regression.cjs",
+      "reason": "Orquestador complementario: requiere aprovisionar su entorno de QA; no cuenta como suite aprobada."
+    },
+    {
+      "file": "frontend/tests/reports-settings-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, REPORTS_EVIDENCE_DIR, REPORTS_FIXTURE_DIR, REPORTS_TEST_URL. Referencias de QA: http://127.0.0.1:5180, http://127.0.0.1:8000, http://localhost:8000."
+    },
+    {
+      "file": "frontend/tests/scrum521-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_BROWSER_CHANNEL, DASHBOARD_PLAYWRIGHT_MODULE, SCRUM521_QA_OUTPUT. Referencias de QA: http://127.0.0.1:5211, http://127.0.0.1:8002."
+    },
+    {
+      "file": "frontend/tests/scrum522-browser.cjs",
+      "reason": "Orquestador complementario: requiere aprovisionar su entorno de QA; no cuenta como suite aprobada."
+    },
+    {
+      "file": "frontend/tests/sprint6-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: NODE_ENV, QA_NODE_MODULES, SPRINT6_QA_OUT. Referencias de QA: http://127.0.0.1:8005."
+    },
+    {
+      "file": "frontend/tests/sprint6-run.cjs",
+      "reason": "Orquestador complementario: requiere aprovisionar su entorno de QA; no cuenta como suite aprobada."
+    },
+    {
+      "file": "frontend/tests/store-identity-baseline.cjs",
+      "reason": "Comparación histórica: requiere un ref explícito de este repositorio; el historial original no se incorpora."
+    },
+    {
+      "file": "frontend/tests/store-identity-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, IDENTITY_EVIDENCE_DIR, IDENTITY_SCENARIOS, IDENTITY_TEST_URL. Referencias de QA: http://127.0.0.1:8000, http://localhost:5173, http://localhost:8000."
+    },
+    {
+      "file": "frontend/tests/store-identity-real-browser.cjs",
+      "reason": "Requiere su servidor/dataset de QA específico y configuración explícita para no usar puertos del proyecto anterior. Variables: DASHBOARD_PLAYWRIGHT_MODULE, IDENTITY_API_URL, IDENTITY_STAGE, IDENTITY_TEST_URL. Referencias de QA: http://127.0.0.1:8000, http://localhost:5173."
+    }
+  ],
+  "github": {
+    "repository": "https://github.com/MarianelaP9/Ecommerce-Portfolio",
+    "actions": "https://github.com/MarianelaP9/Ecommerce-Portfolio/actions",
+    "status_source": "GitHub Actions; local baseline measurements are dated 2026-12-05"
+  },
+  "full_backend_and_frontend_suite_local_baseline_date": "2026-12-05",
+  "branding_verification": {
+    "date": "2026-12-06",
+    "backend_targeted_passed": 42,
+    "frontend_targeted_programs_passed": 7,
+    "typescript": true,
+    "vite_build": true,
+    "postman_requests": 5,
+    "postman_assertions_passed": 6,
+    "public_browser_views": [
+      {
+        "template": 1,
+        "active": "template-editorial min-h-screen bg-[#fafaf8] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 16,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 2,
+        "active": "template-minimal min-h-screen bg-[#f5f5f3]",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 9,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 3,
+        "active": "template-visual min-h-screen bg-white text-[#111111] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 16,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 4,
+        "active": "template-catalog min-h-screen bg-[var(--visual-background)] text-[var(--visual-text)] flex flex-col",
+        "width": 390,
+        "overflow": false,
+        "loadedImages": 10,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 1,
+        "active": "template-editorial min-h-screen bg-[#fafaf8] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 16,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 2,
+        "active": "template-minimal min-h-screen bg-[#f5f5f3]",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 9,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 3,
+        "active": "template-visual min-h-screen bg-white text-[#111111] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 16,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      },
+      {
+        "template": 4,
+        "active": "template-catalog min-h-screen bg-[var(--visual-background)] text-[var(--visual-text)] flex flex-col",
+        "width": 1440,
+        "overflow": false,
+        "loadedImages": 10,
+        "brokenImages": 0,
+        "errors": [],
+        "backend": "real isolated PostgreSQL + MongoDB; no external providers"
+      }
+    ],
+    "admin_browser_views": [
+      {
+        "admin": "dashboard",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      },
+      {
+        "admin": "productos",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      },
+      {
+        "admin": "pedidos",
+        "width": 1440,
+        "errors": [],
+        "apiErrors": []
+      }
+    ],
+    "fixed_institutional_logo_removed": true,
+    "institutional_contacts_removed": true,
+    "credits_preserved": true
+  }
+}

@@ -1,0 +1,23 @@
+purpose:
+  stands_in_for: Transbank Webpay Plus status GET and commit PUT for synthetic transactions.
+  unblocks: Local verification of payment/reservation state using real HTTP and disposable PostgreSQL.
+assumptions:
+  - id: initialized-is-not-terminal
+    status: supported
+    claim: INITIALIZED alone is insufficient evidence to cancel a started payment or release its seats.
+    reason: The official contract requires AUTHORIZED and response_code 0 for approval; elapsed local time is not a terminal provider result.
+    verification: Regression reproduced local cancellation before the fix. On 2026-11-20, 49 tests passed with isolated PostgreSQL/MongoDB, including five real HTTP cases against this stand-in. A pending INITIALIZED outcome retained seats; no live sandbox claim.
+    source: https://github.com/TransbankDevelopers/transbank-developers-docs/blob/master/documentacion/webpay-plus/README.md
+    updated_at: '2026-11-20'
+  - id: ambiguous-confirmation
+    status: unknown
+    claim: A failed confirmation response may leave the real provider transaction authorized.
+    reason: A transport failure does not establish whether the provider completed the operation. This mock cannot settle the real outcome.
+    verification: On 2026-11-20 the stand-in returned PUT 503, followed by another INITIALIZED GET. The application retained seats and issued two GET requests but only one PUT over repeated returns. Mocked timeout followed by AUTHORIZED also passed. This validates the caller policy, not whether real Transbank charged after an error; sandbox remains unverified.
+    source: backend/apps/landing/webpay_activity_orders.py
+    updated_at: '2026-11-20'
+fingerprints:
+  - id: initial-local-verification
+    date: '2026-11-20'
+    commit: 4aaac08 plus uncommitted changes
+    cli: Postman CLI 1.75.0; status command unavailable; owner mock discovery skipped because authenticated setup could not be established. Public Orbit discovery failed DNS; stand-in based on official Transbank documentation and existing adapter.

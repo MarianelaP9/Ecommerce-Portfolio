@@ -1,0 +1,127 @@
+name: ${COMPOSE_PROJECT_NAME:?Generate .env first}
+x-backend: &backend
+  image: ${COMPOSE_PROJECT_NAME}-backend:local
+  build: ./backend
+  env_file: .env
+  environment:
+    SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a unique key}
+    DEBUG: "1"
+    GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_NAME: ${POSTGRES_DB}
+    DB_USER: ${POSTGRES_USER}
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?Generate a password}
+    MONGO_HOST: mongodb
+    MONGO_PORT: "27017"
+    EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+    EMAIL_HOST: mailpit
+    EMAIL_PORT: "1025"
+    EMAIL_USE_TLS: "0"
+    EMAIL_USE_SSL: "0"
+    STORE_MAIL_EXTERNAL_ENABLED: "0"
+    INSTAGRAM_PUBLISHING_ENABLED: "0"
+  volumes:
+    - media:/app/media
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+    mongodb:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mongodb:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Generate a password}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME}
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'db.adminCommand("ping").ok']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    <<: *backend
+    command: [sh, -c, 'python manage.py migrate --noinput && python manage.py sync_mongo_indexes && python manage.py runserver 0.0.0.0:8000 --noreload']
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health/", timeout=5)']
+      interval: 10s
+      timeout: 6s
+      retries: 20
+  expirador_pedidos:
+    <<: *backend
+    command: [python, manage.py, expirar_pedidos_pendientes, --daemon, --intervalo, '300']
+    depends_on:
+      backend:
+        condition: service_healthy
+  recordatorios_carrito:
+    <<: *backend
+    command: [python, manage.py, procesar_carritos_abandonados, --daemon, --intervalo, '300']
+    depends_on:
+      backend:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/public:/app/public:ro
+    environment:
+      VITE_API_URL: http://localhost:${BACKEND_PORT}
+      VITE_GOOGLE_CLIENT_ID: ''
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  gateway:
+    image: node:22-slim
+    command: [node, /gateway.cjs]
+    volumes:
+      - ./scripts/local-gateway.cjs:/gateway.cjs:ro
+    ports:
+      - '127.0.0.1:${BACKEND_PORT}:8000'
+      - '127.0.0.1:${FRONTEND_PORT}:5173'
+      - '127.0.0.1:${MAILPIT_PORT}:8025'
+    networks: [default, host_access]
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, 'fetch("http://127.0.0.1:8000/api/health/").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))']
+      interval: 10s
+      timeout: 6s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+networks:
+  host_access:
+    driver: bridge
+  default:
+    internal: true
+volumes:
+  postgres_data:
+  mongo_data:
+  media:

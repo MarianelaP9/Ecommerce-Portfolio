@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Independent local demo smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Readiness of both databases",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected response', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ok'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Synthetic catalog",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalog/productos/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected response', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.length).to.be.at.least(6); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Store identity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/visual-config/plantilla-seleccionada/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected response', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.tienda_id).to.exist; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anonymous private identity denied",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected response', function () { pm.expect([401,403]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Independent software metadata",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/software/version-vigente/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Metadata remains available',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().data.version_vigente).to.eql('1.0.0');});",
+              "pm.test('Independent platform and no institutional contact',()=>{const d=pm.response.json().data;pm.expect(d.plataforma).to.eql('OpenMind E-Commerce');pm.expect(d.detalles.institucion).to.eql('');pm.expect(d.detalles.soporte).to.eql('');});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
