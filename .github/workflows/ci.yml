@@ -73,4 +73,7 @@ jobs:
         run: npm run test:distribution
       - name: Stop this ephemeral installation
         if: always()
-        run: docker compose -f docker-compose.yml -f compose.qa.yml down --volumes --remove-orphans
+        run: |
+          if [ -f .env ]; then
+            docker compose -f docker-compose.yml -f compose.qa.yml down --volumes --remove-orphans
+          fi

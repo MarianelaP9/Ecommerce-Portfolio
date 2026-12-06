@@ -16,8 +16,8 @@
   },
   {
     "path": ".github/workflows/ci.yml",
-    "bytes": 3172,
-    "sha256": "987695d4ae5248f395232baa01472deecddffe8d223813b17739862899154356"
+    "bytes": 3230,
+    "sha256": "7587beade2360c43404efb847570f5c305ef320bb391917e2e86ecf603fd1b5d"
   },
   {
     "path": ".gitignore",
@@ -5586,8 +5586,8 @@
   },
   {
     "path": "frontend/tests/recent-orders.cjs",
-    "bytes": 23006,
-    "sha256": "32663d26757d34b96f43bb5516eb300b0b25285624813c9f64136bb9bbcf12d5"
+    "bytes": 23076,
+    "sha256": "29691b3ed67497389fcb2c5364fd07edf0e0028c8ef8256cab20121098e7ca40"
   },
   {
     "path": "frontend/tests/reports-settings-browser.cjs",

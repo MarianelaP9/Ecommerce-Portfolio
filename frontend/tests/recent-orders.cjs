@@ -22,7 +22,8 @@ const same = (actual, expected, message) => assert.deepEqual(JSON.parse(JSON.str
 let passed = 0;
 function test(name, fn) { return Promise.resolve().then(fn).then(() => { console.log('OK ' + name); passed++; }); }
 
-const orden = (n, extra = {}) => ({ id_pedido: n, identificador: `ORD-20261013-A${n}BC`, nombre_contacto: `Cliente ${n}`, estado: 'pendiente', estado_etiqueta: 'Pendiente', monto_total: `${1000 + n}.00`, fecha_creacion: new Date(2026, 9, 13, 15, 5).toISOString(), ...extra });
+// Fixed UTC instant: 15:05 in Santiago, independent of the machine running this fixture.
+const orden = (n, extra = {}) => ({ id_pedido: n, identificador: `ORD-20261013-A${n}BC`, nombre_contacto: `Cliente ${n}`, estado: 'pendiente', estado_etiqueta: 'Pendiente', monto_total: `${1000 + n}.00`, fecha_creacion: '2026-10-13T18:05:00Z', ...extra });
 const ESTADOS = ['pendiente', 'pagado', 'en_camino', 'entregado', 'cancelado', 'preparando', 'en_origen', 'enviado', 'en_reparto'];
 
 
